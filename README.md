@@ -1,73 +1,65 @@
-# React + TypeScript + Vite
+# Interactive CPU Scheduling Simulator (Job Processing Center)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A premium, interactive client-side web application designed to simulate and visualize operating system CPU scheduling algorithms in real-time. Built with **React, TypeScript, and Tailwind CSS**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technical Stack & Dependencies
 
-## React Compiler
+Unlike Python projects which use `requirements.txt` to manage dependencies, this project is built on the **Node.js (JavaScript/TypeScript) ecosystem**. 
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Instead of `requirements.txt`, this project uses **`package.json`** to manage libraries and build tools. 
 
-## Expanding the ESLint configuration
+### How another user can run this on their system:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. **Install Node.js**: Download and install Node.js (which automatically installs `npm`) from [nodejs.org](https://nodejs.org/).
+2. **Clone the Repository**:
+   ```bash
+   git clone https://github.com/Muzammil8k/JobProcessingCenter.git
+   cd JobProcessingCenter
+   ```
+3. **Install Dependencies**: Run the following command in the project root directory. This reads `package.json` and downloads all required packages into the `node_modules` folder:
+   ```bash
+   npm install
+   ```
+4. **Start the Development Server**: Start the local interactive simulator:
+   ```bash
+   npm run dev
+   ```
+   Open your browser and navigate to the address shown in the terminal (usually `http://localhost:5173`).
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Project Features
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+* **4 Core CPU Scheduling Algorithms**:
+  * **First Come First Serve (FCFS)**
+  * **Shortest Job First (SJF)** (supports both *Preemptive* and *Non-Preemptive* modes)
+  * **Priority Scheduling** (supports both *Preemptive* and *Non-Preemptive* modes)
+  * **Round Robin (RR)** (with custom time quantum input)
+* **Real-time OS State Transitions**: Visualizes process states using a dynamic state machine diagram representing the 5 operating system states: **New, Ready, Running, Blocked (I/O Wait), and Terminated**.
+* **Vector Gantt Chart**: Automatically draws a high-precision, scrollable Gantt segment timeline with hover states to trace ticks.
+* **Algorithm Comparison Mode**: Runs all four scheduling algorithms in parallel against the exact same process configuration. Displays a comparative metrics table (highlighting best-performing scheduling times) and a custom bar chart.
+* **Granular Playback Controls**: Start, pause, resume, reset, speed multipliers (0.5x to 4.0x), step single-ticks forward, and **step backward** (rewinds simulation clock steps).
+* **Terminal Event Log**: Scrollable terminal displaying tick-by-tick simulation operations, with a built-in text log exporter.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Development & Build Commands
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+* **Run Dev Server**:
+  ```bash
+  npm run dev
+  ```
+* **Run Test Suite**: Run the 80 fast-check property-based and integration unit tests via Vitest:
+  ```bash
+  npm run test
+  ```
+* **Build for Production**: Compiles TypeScript and builds optimized production assets in the `dist/` directory:
+  ```bash
+  npm run build
+  ```
+* **Preview Production Build**: Runs the compiled production build locally:
+  ```bash
+  npm run preview
+  ```
