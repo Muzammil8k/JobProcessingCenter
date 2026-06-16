@@ -4,12 +4,6 @@ A premium, interactive client-side web application designed to simulate and visu
 
 ---
 
-## Technical Stack & Dependencies
-
-Unlike Python projects which use `requirements.txt` to manage dependencies, this project is built on the **Node.js (JavaScript/TypeScript) ecosystem**. 
-
-Instead of `requirements.txt`, this project uses **`package.json`** to manage libraries and build tools. 
-
 ### How another user can run this on their system:
 
 1. **Install Node.js**: Download and install Node.js (which automatically installs `npm`) from [nodejs.org](https://nodejs.org/).
